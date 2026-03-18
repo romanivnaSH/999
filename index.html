@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Auth App</title>
+</head>
+<body>
+
+  <h1>Auth System</h1>
+
+  <h2>Register</h2>
+  <input id="regUsername" placeholder="Username">
+  <input id="regPassword" type="password" placeholder="Password">
+  <button onclick="register()">Register</button>
+
+  <h2>Login</h2>
+  <input id="loginUsername" placeholder="Username">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+
+  <h2>Profile</h2>
+  <button onclick="getProfile()">Get Profile</button>
+
+  <p id="output"></p>
+
+<script>
+let token = "";
+
+// REGISTER
+async function register() {
+  const username = document.getElementById("regUsername").value;
+  const password = document.getElementById("regPassword").value;
+
+  const res = await fetch("/api/auth/register", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ username, password })
+  });
+
+  const data = await res.json();
+  document.getElementById("output").innerText = JSON.stringify(data);
+}
+
+// LOGIN
+async function login() {
+  const username = document.getElementById("loginUsername").value;
+  const password = document.getElementById("loginPassword").value;
+
+  const res = await fetch("/api/auth/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ username, password })
+  });
+
+  const data = await res.json();
+  token = data.token;
+
+  document.getElementById("output").innerText = "Token saved!";
+}
+
+// PROFILE
+async function getProfile() {
+  const res = await fetch("/api/profile", {
+    headers: {
+      "Authorization": token
+    }
+  });
+
+  const data = await res.json();
+  document.getElementById("output").innerText = JSON.stringify(data);
+}
+</script>
+
+</body>
+</html>
